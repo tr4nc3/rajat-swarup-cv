@@ -1,0 +1,281 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Rajat Swarup -- CV
+% Built on altacv.cls (v1.1.3) by LianTze Lim (liantze@gmail.com), LPPL v1.3+.
+%
+% SINGLE-FILE VERSION: preamble, both sidebars, and all body content live here.
+% Keep altacv.cls in the same folder. Compile with pdflatex (twice).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[9.5pt,letterpaper]{altacv}
+
+\geometry{left=1cm,right=8.2cm,marginparwidth=6.8cm,marginparsep=1.2cm,top=0.75cm,bottom=0.85cm,footskip=0.45cm}
+
+% If using pdflatex:
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default]{lato}
+\usepackage{fontawesome}
+%\usepackage{fontawesome5}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+
+%% --- PAGE FOOTER ----------------------------------------------------------
+%% altacv sets \pagestyle{empty}; this overrides it with a small grey
+%% "Page N of M". \pageref{LastPage} auto-updates if the CV grows or shrinks.
+\fancypagestyle{cvfooter}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  %% Box spans the full sheet (text block starts 1cm in), so the number
+  %% centres on the page rather than on the narrow main column.
+  \fancyfoot[L]{\makebox[\dimexpr\paperwidth-2cm][c]{%
+    \footnotesize\textcolor{body!60}{Page \thepage\ of \pageref{LastPage}}}}%
+}
+%% --------------------------------------------------------------------------
+% If using xelatex or lualatex:
+% \setmainfont{Lato}
+
+% Colours
+\definecolor{VividPurple}{HTML}{00009f}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{666666}
+\colorlet{heading}{VividPurple}
+\colorlet{accent}{VividPurple}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+%% --- VISIBILITY OVERRIDES -------------------------------------------------
+%% altacv draws tag borders and section dividers as very light hairlines
+%% (0.4pt / 0.6pt in body!30). Many PDF viewers drop strokes that thin at
+%% normal zoom. These redefinitions thicken and darken them slightly so they
+%% survive on screen and in print. Revert to body!30 / 0.6pt for the original.
+\renewcommand{\divider}{\textcolor{body!45}{\hdashrule{\linewidth}{0.9pt}{0.6ex}}\medskip}
+\renewcommand{\cvtag}[1]{%
+  \tikz[baseline]\node[anchor=base,draw=body!45,line width=0.6pt,rounded corners,
+    inner xsep=1ex,inner ysep=0.75ex,text height=1.5ex,text depth=.25ex]{#1};%
+}
+%% --------------------------------------------------------------------------
+
+\renewcommand{\itemmarker}{{\small\textbullet}}
+\renewcommand{\ratingmarker}{\faCircle}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% SIDEBAR PLUMBING
+%% altacv normally pulls sidebars from separate files via \input. These two
+%% commands take the content inline instead, so everything lives in this file.
+%% NOTE: attach the sidebar to ONE \cvsectionsb call only. Calling it twice
+%% stacks two marginpars on the same page and they overprint.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\cvsectionsb}[2]{%
+  \bigskip%
+  \marginpar{\vspace*{\dimexpr1pt-\baselineskip}\raggedright#1}%
+  {\color{heading}\LARGE\bfseries\MakeUppercase{#2}}\\[-1ex]%
+  {\color{heading}\rule{\linewidth}{2pt}\par}\medskip%
+}
+\newcommand{\nextpagesidebar}[1]{\afterpage{\marginpar{\raggedright#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% SIDEBAR CONTENT -- PAGE 1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\SidebarPageOne}{
+\cvsection{How I Lead}
+% http://mirror.hmc.edu/ctan/fonts/fontawesome/doc/fontawesome.pdf
+\cvachievement{\faBolt}{Engineering-First}{Still ships code --- built the agentic threat modeling tooling his own team runs on}
+
+\divider
+
+\cvachievement{\faFlagCheckered}{Standard-Setter}{Wrote CG's first SDLC standard; CODEOWNER of its Software Engineering standards today}
+
+\divider
+
+\cvachievement{\faCrosshairs}{Offensive-Informed}{Turns red and purple team findings into engineered defenses, not tickets}
+
+\divider
+
+\cvachievement{\faTrophy}{Regulator-Tested}{Led EU DORA resilience testing; translates regulation into audit-ready controls}
+
+\divider
+
+\cvachievement{\faLightbulbO}{Inventive}{Enriched AI context with threat models --- cut code-audit false positives 95\%; 1st place, CG Innovation Challenge}
+
+\divider
+
+\cvachievement{\faUsers}{People-Focused}{Builds, levels and develops high-performing engineering teams across towers}
+
+\cvsection{Education}
+\cvevent{M.S. in Artificial Intelligence}{University of Texas at Austin}{Jan '24 -- May '28}{Austin, TX}
+
+\divider
+
+\cvevent{M.S. in Computer Science}{University of Southern California}{Sep '03 -- Jun '05}{Los Angeles, CA}
+
+\divider
+
+\cvevent{B.E. in Computer Engineering}{Fr. C. R. College of Engineering}{Sep '98 -- Jul '02}{Mumbai, India}
+}
+
+\newcommand{\SidebarPageTwo}{
+\cvsection{Technical Depth}
+
+\cvsubsection{Security Architecture \& Engineering}
+\cvtag{Security Architecture}
+\cvtag{Reference Patterns}
+\cvtag{Network Arch}
+\cvtag{Cloud Hardening}
+\cvtag{Cloud Migration}
+\cvtag{Cryptography}
+\cvtag{Tooling Rationalization}
+\cvtag{EDR}
+\cvtag{Firewalls}
+\cvtag{SSO/IdP}
+\cvtag{Identity-Centric Design}
+\cvtag{IAM}
+\cvtag{OAuth/OIDC}
+\cvtag{SIEM/Logging}
+
+\cvsubsection{AppSec \& DevSecOps}
+\cvtag{AppSec}
+\cvtag{Secure SDLC}
+\cvtag{DevSecOps}
+\cvtag{CI/CD Security}
+\cvtag{Threat Modeling}
+\cvtag{SAST/DAST/SCA}
+\cvtag{ASPM}
+\cvtag{Secrets Scanning}
+\cvtag{AppSec Champions}
+
+\cvsubsection{Offensive Security}
+\cvtag{Pen Testing}
+\cvtag{Red Teaming}
+\cvtag{Purple Teaming}
+\cvtag{Adversary Simulation}
+\cvtag{Protocol Testing}
+\cvtag{Fuzzing}
+\cvtag{0-day Research}
+\cvtag{DFIR}
+
+\cvsubsection{AI Security}
+\cvtag{Adversarial AI}
+\cvtag{AI/ML}
+\cvtag{LLM \& Agentic Security}
+\cvtag{Prompt Injection}
+\cvtag{Agentic Security Tooling}
+\cvtag{A2A}
+
+\cvsubsection{Cloud \& Platforms}
+\cvtag{AWS}
+\cvtag{Azure}
+\cvtag{GCP}
+\cvtag{K8s}
+\cvtag{Docker}
+\cvtag{Infrastructure Tests}
+\cvtag{SIEM}
+\cvtag{MSSQL}
+\cvtag{Oracle}
+\cvtag{Vector Databases}
+
+\cvsubsection{Engineering}
+\cvtag{Python}
+\cvtag{C/C++}
+\cvtag{Java}
+\cvtag{C\#}
+\cvtag{Mobile: \faAndroid \ \faApple}
+\cvtag{OS: \faWindows \ \faLinux \ \faApple}
+
+%% Earlier-career breadth -- uncomment if you want it shown:
+%% \cvtag{WiFi} \cvtag{SCADA} \cvtag{VoIP}
+
+\cvsubsection{Risk \& Regulatory}
+\cvtag{EU DORA}
+\cvtag{TLPT}
+\cvtag{Risk Management}
+\cvtag{Audit \& Exam Readiness}
+\cvtag{Compliance}
+\cvtag{PCI DSS (Former QSA)}
+
+\cvsection{Life Philosophy}
+\begin{quote}
+``Learn at least one new thing daily.''
+\end{quote}
+}
+
+\begin{document}
+\pagestyle{cvfooter}
+\thispagestyle{cvfooter}
+\name{Rajat Swarup}
+  \tagline{Engineering-First, Seasoned, Senior Security Leader with 22 Years of Security Experience}
+
+\personalinfo{%
+  \email{rajats@gmail.com}
+  \phone{213-327-6619}
+  \location{Armonk NY 10504, USA}
+  \homepage{http://www.rajatswarup.com}
+  \twitter{rajats}
+  \linkedin{linkedin.com/in/rajats}
+  \textcolor{VividPurple}{\faCertificate} {\ CISSP, CISA, CHFI, CREA, CEPT, Former QSA, PA-QSA and QIRA, Visa Certified EMV Consultant, ITILv3 Foundations}
+  \github{https://github.com/tr4nc3/}
+  \textcolor{VividPurple}{\faCheck} {\ US Permanent Resident}
+}
+\begin{adjustwidth}{1cm}{-8cm}
+\makecvheader
+\end{adjustwidth}
+
+\nextpagesidebar{\SidebarPageTwo}
+
+\cvsectionsb{\SidebarPageOne}{Leadership Profile}
+
+Engineering-first, collaborative, innovative senior security leader with 22 years in information security. 11 years leading globally-dispersed security engineering organizations across Asset Management, Hyperscaler cloud, and Financial Services. Builder of top performing AppSec and Infrastructure Security teams. Currently accountable to Capital Group's CISO for Application Security, DevSecOps tooling, and Offensive Security. Makes the secure path the easy path --- paved roads, automated controls in CI/CD, and offensive-informed defense --- at firms safeguarding trillions in assets and teams of 100K+ builders serving 50M+ customers daily. Founder of an AI think-tank of 30+ global financial services executives; works on adversarial AI, securing LLM and agentic systems, cloud infrastructure, and network re-architecture. Builds customer-obsessed, data-driven security programs that balance business and security needs.
+
+\cvsection{Experience}
+
+\cvevent{Sr. Principal, Head --- AppSec, Tools, \& Offensive Security}{Capital Group (CG)}{April 2023 -- Current}{New York, NY}
+\begin{itemize}
+\item Manage Senior Managers, reporting directly to CG's CISO; own Application \& Product Security end-to-end --- secure development enablement, AppSec engineering, security assessment firm-wide, annual roadmaps, OKRs, and program metrics
+\item Established and scaled the AppSec program by evolving engineering culture: authored CG's first SDLC standard, embedded security practice into engineering standards, and serve as CODEOWNER of the firm's Software Engineering standards
+\item Embedded SaaS and custom application threat modeling, identifying and mitigating hundreds of critical and high-severity risks across CG's business
+\item Own Offensive Security --- penetration testing, red and purple teaming, adversary simulation --- routing findings into detection engineering and defensive control design rather than report-and-remediate cycles
+\item Own the security tooling estate --- SAST/DAST/SCA, secrets scanning, ASPM, and AppSec intake --- rationalizing toward one platform per capability and retiring redundant and ineffective tools
+\item Led firm-wide EU DORA compliance including threat-led penetration testing (TLPT), translating regulatory obligation into audit-ready engineering controls with Tech Risk, Legal \& Compliance, and Internal Audit
+\item Co-designer of CG's hardened-cloud re-architecture, reducing application blast radius and improving observability and perimeter guardrails
+\item Led the Project Glasswing-like assessment using GPT-5.5 cyber models protecting CG's perimeter-facing applications; cut false positives by 95\% with human review ensuring none reach developers; built threat modeling agents now used by assessors, lifting throughput and driving the program's first crossover to assessments resolved outpacing created
+\item Set engineering standards, hiring bar, leveling, and interview rigor for security engineering; reorganized, built, and developed a team of AppSec engineers and offensive operators
+\item Present firm risk posture to the IT Risk \& Controls and Third Party Risk committees and at PCS all-hands, and sit on Architecture Review Boards firm-wide --- putting security into architecture decisions as they are made
+\end{itemize}
+
+\divider
+
+\cvevent{Security Engineering Manager --- AppSec \& Infrastructure}{Amazon Web Services}{July 2020 -- April 2023}{New York, NY}
+\begin{itemize}
+\item Built the AWS Infrastructure Software Security team from scratch --- threat modelers, penetration testers, vulnerability researchers --- running 3K+ security assessments annually, with 3 Top-Tier performers in a 150+ person organization
+\item Authored the team's OP1/OP2 operating plans and defended them to VPs, winning the funding and headcount the function ran on --- AWS's annual capital allocation process, won on business outcomes rather than technical argument; rated top-tier performer (top 5\% of employees)
+\item Established a responsible 0-day discovery program under which the team found five zero-days in core Internet infrastructure, coordinating disclosure with suppliers including Juniper to protect BGP-dependent routing
+\item Drove remediation of the externally disclosed cross-service confused deputy vulnerability class across 250+ AWS services over nine months, working with every service owner, authored AWS's public IAM guidance on preventing it, and presented the program to the AWS CEO and S-team
+\item Owned security of 15\% of AWS services by customer volume --- DevTools, CloudFormation, Console, SES, Finance, Marketing, and AWS Security Tools
+\end{itemize}
+
+\divider
+
+\cvevent{Director, Global Head --- Application Security \& Pen Testing}{BlackRock Financial Management, Inc.}{January 2016 -- July 2020}{New York, NY}
+\begin{itemize}
+\item Managed managers of a globally dispersed AppSec \& PenTest team at the world's largest asset manager
+\item Accountable for security of the Aladdin platform --- \$11tn in AUM --- and a major contributor to its migration from on-premises to Azure
+\item Helped migrate BlackRock off static LDAP credentials to a token-based authentication scheme --- identity-centric architecture replacing long-lived shared secrets
+\item Devised the penetration testing methodology for the core BMS protocol underpinning Aladdin, used by 250+ clients to manage their own Aladdin environments --- product security for software the firm sells, not only software it runs
+\end{itemize}
+
+\divider
+
+\cvevent{Principal Architect --- Threat \& Vulnerability Management}{AT\&T Security Solutions, Inc.}{October 2009 -- December 2015}{Jersey City, NJ}
+\begin{itemize}
+\item Provided network architectural and offensive security services to Fortune 100 clients; personally discovered three zero-days in Apache and Oracle software across AT\&T and VeriSign engagements, later attributed CVEs
+\item As a PCI Qualified Security Assessor, re-architected network and security architecture for global retailers, hospitality, and airline brands, strengthening preventative and detective controls
+%% NAMED ALTERNATIVE -- check client confidentiality before using:
+%% \item As a PCI Qualified Security Assessor, re-architected network and security architecture for Home Depot, Walmart, Marriott, and Delta Air Lines, strengthening logging, preventative, and detective controls
+\end{itemize}
+
+\divider
+
+\cvsubsection{Earlier Career}
+\textbf{Consulting Manager}, VeriSign (2006--2009) --- offensive and AppSec testing, software security, threat modeling, forensics, incident handling. \textbf{Security Engineer}, Ernst \& Young Advanced Security Center (2005--2006) --- one of 20 on an elite global offensive team. \textbf{Asst. Systems Engineer}, TCS for Hewlett Packard (2002--2003) --- C++ kernel programmer on HP NonStop\textregistered{} Tandem OS; fixed kernel memory-safety and resource-exhaustion defects.
+
+\end{document}
